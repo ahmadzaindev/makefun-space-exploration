@@ -1,0 +1,46 @@
+{
+  "title": "VOIDWARD",
+  "subtitle": "Deep Space Artifact Survey",
+  "author": "Ahmad Zain",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "offline": true,
+  "externalRequests": 0,
+  "objective": "Pilot the survey ship KV-1 Wanderer across the Meridian Reach: chart 8 worlds, land on alien surfaces, recover 5 lost artifacts, then dock at Meridian Station to win. Running out of hull — or drifting fuel-less with no tow left — ends the survey.",
+  "controls": {
+    "thrust": "W / ArrowUp / hold Mouse (Space also works)",
+    "steer": "Mouse aim, or A/D / ArrowLeft/ArrowRight",
+    "brake": "S / ArrowDown",
+    "boost": "Shift (drains energy)",
+    "interact": "E — land / dock / board derelict / take off",
+    "scan": "F — scan nearest planet (10 energy)",
+    "chart": "Tab — planet chart, click a world to set target",
+    "zoom": "Mouse wheel",
+    "tow": "T — emergency tow when out of fuel (2 uses, -250 score)",
+    "pauseMuteRestart": "P pause · M mute · R restart",
+    "surface": "A/D drive rover · Shift boost · E take off"
+  },
+  "features": [
+    "Free-flight space exploration across a 7000-unit star system with 8 procedurally painted planets",
+    "Planet landings with driveable rover surface exploration, ruins, fuel crystals and hazard vents",
+    "Fuel / energy / hull management, station docking, pickups, solar flares, asteroid field",
+    "5 artifacts to recover + hidden derelict and shadow cache bonus discoveries",
+    "Discovery log, planet chart with targets, live minimap, edge-of-screen navigation arrows",
+    "Win screen with score breakdown and surveyor rating; lose screens for hull loss and stranding",
+    "Procedural Canvas 2D art (starfields, nebulae, gradient planets, particles) and WebAudio synth sound",
+    "Single static HTML file — works offline from file:// with zero network requests"
+  ],
+  "screenshots": [
+    "screenshots/01-star-map.png",
+    "screenshots/02-planet-landing.png",
+    "screenshots/03-hud-discovery-log.png",
+    "screenshots/04-artifact-secured.png"
+  ],
+  "build": {
+    "command": "node main.ts",
+    "node": ">=22.18 (type stripping) or 24",
+    "source": "src/index.html",
+    "outputBytes": 100589,
+    "builtAt": "2026-12-06T11:16:27.543Z"
+  }
+}
