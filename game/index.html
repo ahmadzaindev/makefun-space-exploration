@@ -330,7 +330,7 @@ const PLANET_DEFS = [
 ];
 const SURFACE_THEMES = {
   ocean:   { sky: ['#0c4a6e', '#38bdf8', '#bae6fd'], ground: ['#0f766e', '#134e4a'], hill: '#155e75', sun: '#fef9c3', dark: false },
-  lava:    { sky: ['#1c0a02', '#7c2d12', '#ea580c'], ground: ['#44403c', '#1c1917'], hill: '#292524', sun: '#fdba74', dark: true },
+  lava:    { sky: ['#1c0a02', '#7c2d12', '#ea580c'], ground: ['#6b5d54', '#292524'], hill: '#453a33', sun: '#fdba74', dark: true },
   ice:     { sky: ['#0c2a4d', '#3b82c4', '#dbeafe'], ground: ['#e0f2fe', '#7dd3fc'], hill: '#93c5fd', sun: '#ffffff', dark: false },
   desert:  { sky: ['#451a03', '#d97706', '#fde68a'], ground: ['#d97706', '#92400e'], hill: '#b45309', sun: '#fff7ed', dark: false },
   crystal: { sky: ['#2e1065', '#7e22ce', '#e9d5ff'], ground: ['#4c1d95', '#2e1065'], hill: '#5b21b6', sun: '#f5d0fe', dark: true },
@@ -483,6 +483,7 @@ $('btn-interact').addEventListener('click', () => { AudioSys.init(); interact();
 /* ---------------- game flow ---------------- */
 function startGame() {
   genWorld();
+  G.staged = false; G.stagedThrust = false;
   G.mode = 'space'; G.paused = false; G.time = 0; G.score = 0;
   G.fuel = 100; G.energy = 100; G.hull = 100;
   G.ship = { x: 0, y: 300, vx: 0, vy: -24, angle: -Math.PI / 2, thrust: false, boost: false };
@@ -737,7 +738,7 @@ function updateSpace(dt) {
     s.angle = angLerp(s.angle, Math.atan2(wy - s.y, wx - s.x), 1 - Math.pow(0.0001, dt));
   }
   /* --- thrust --- */
-  const wantThrust = keys['w'] || keys['arrowup'] || keys[' '] || mouse.down;
+  const wantThrust = keys['w'] || keys['arrowup'] || keys[' '] || mouse.down || G.stagedThrust;
   const wantBoost = (keys['shift'] || keys['shiftleft'] || keys['shiftright']) && G.energy > 1;
   s.thrust = false; s.boost = false;
   if (G.dockT >= 0) {
@@ -750,9 +751,11 @@ function updateSpace(dt) {
   } else {
     if (wantThrust && G.fuel > 0) {
       const power = (G.energy <= 0.5 ? 0.55 : 1) * (wantBoost ? 1.9 : 1);
-      s.vx += Math.cos(s.angle) * 270 * power * dt; s.vy += Math.sin(s.angle) * 270 * power * dt;
-      G.fuel = clamp(G.fuel - (2.4 + (wantBoost ? 3.2 : 0)) * dt, 0, 100);
-      if (wantBoost) G.energy = clamp(G.energy - 7 * dt, 0, 100);
+      if (!G.staged) { /* staged screenshot states: flame + trail only, no acceleration */
+        s.vx += Math.cos(s.angle) * 270 * power * dt; s.vy += Math.sin(s.angle) * 270 * power * dt;
+        G.fuel = clamp(G.fuel - (2.4 + (wantBoost ? 3.2 : 0)) * dt, 0, 100);
+        if (wantBoost) G.energy = clamp(G.energy - 7 * dt, 0, 100);
+      }
       s.thrust = true; s.boost = !!wantBoost;
       const bx = s.x - Math.cos(s.angle) * 20, by = s.y - Math.sin(s.angle) * 20;
       G.particles.push({ x: bx + (Math.random() - 0.5) * 6, y: by + (Math.random() - 0.5) * 6, vx: -Math.cos(s.angle) * (90 + Math.random() * 60) + s.vx * 0.3, vy: -Math.sin(s.angle) * (90 + Math.random() * 60) + s.vy * 0.3, life: 0.45 + Math.random() * 0.3, maxLife: 0.7, color: wantBoost ? '#fbbf24' : '#22d3ee', size: 2.6 + Math.random() * 2.2 });
@@ -847,9 +850,11 @@ function updateSpace(dt) {
   /* --- low warnings --- */
   if (G.fuel < 20 && G.fuel > 0 && G.alarmCd <= 0) { addLog('Fuel low (' + Math.round(G.fuel) + '%). Station and canisters refuel you.', 'warn'); AudioSys.alarm(); G.alarmCd = 8; }
   if (G.hull < 30 && G.alarmCd <= 0) { addLog('Hull critical (' + Math.round(G.hull) + '%). Repair at Meridian or find a kit!', 'warn'); AudioSys.alarm(); G.alarmCd = 8; }
-  /* --- camera --- */
-  const lookX = s.x + s.vx * 0.35, lookY = s.y + s.vy * 0.35;
-  G.cam.x = lerp(G.cam.x, lookX, 1 - Math.pow(0.001, dt)); G.cam.y = lerp(G.cam.y, lookY, 1 - Math.pow(0.001, dt));
+  /* --- camera (frozen in staged screenshot states) --- */
+  if (!G.staged) {
+    const lookX = s.x + s.vx * 0.35, lookY = s.y + s.vy * 0.35;
+    G.cam.x = lerp(G.cam.x, lookX, 1 - Math.pow(0.001, dt)); G.cam.y = lerp(G.cam.y, lookY, 1 - Math.pow(0.001, dt));
+  }
   /* --- prompt --- */
   updatePrompt();
 }
@@ -922,8 +927,8 @@ function updateSurface(dt) {
     burst(s.artifactX, terrainY(s.artifactX) - 60, 26, '#fef3c7', 110, 1.0, 2.5);
   }
   if (!p.artifact && !s.cacheTaken && Math.abs(s.roverX - s.cacheX) < 46) collectCache(p);
-  /* camera + prompt */
-  s.camX = clamp(lerp(s.camX, s.roverX - W / 2, 1 - Math.pow(0.002, dt)), 0, Math.max(0, s.width - W));
+  /* camera + prompt (frozen in staged screenshot states) */
+  if (!G.staged) s.camX = clamp(lerp(s.camX, s.roverX - W / 2, 1 - Math.pow(0.002, dt)), 0, Math.max(0, s.width - W));
   const distRuins = Math.round(Math.abs(s.roverX - (p.artifact ? s.artifactX : s.cacheX)));
   if (p.artifact && !p.artifactTaken) setPrompt('Drive to the ruins — ' + distRuins + ' m', '<b>A</b><b>D</b> drive · <b>Shift</b> boost · <b>E</b> take off');
   else if (!p.artifact && !s.cacheTaken) setPrompt('Drive to the cache marker — ' + distRuins + ' m', '<b>A</b><b>D</b> drive · <b>Shift</b> boost · <b>E</b> take off');
@@ -1547,11 +1552,15 @@ function renderPlanetPanel() {
 /* ---------------- screenshot staging (dev hooks) ---------------- */
 function stageGame(name) {
   startGame(); G.staged = true;
+  clearTimeout(bannerTimer); $('banner').classList.remove('show');
   const byName = n => G.planets.find(p => p.name === n);
+  const trail = (n) => {
+    for (let i = 0; i < n; i++) G.particles.push({ x: G.ship.x - Math.cos(G.ship.angle) * (20 + i * 8), y: G.ship.y - Math.sin(G.ship.angle) * (20 + i * 8) + (Math.random() - 0.5) * 8, vx: -Math.cos(G.ship.angle) * 60, vy: -Math.sin(G.ship.angle) * 60, life: 2.4, maxLife: 2.4, color: '#22d3ee', size: 3.6 - i * 0.08 });
+  };
   if (name === 'map') {
     const v = byName('Verdania');
-    G.ship.x = v.x - 560; G.ship.y = v.y + 430; G.ship.vx = 120; G.ship.vy = -70; G.ship.angle = -0.62;
-    G.cam.x = G.ship.x; G.cam.y = G.ship.y; G.cam.zoom = 0.95;
+    G.ship.x = v.x - 450; G.ship.y = v.y + 320; G.ship.vx = 95; G.ship.vy = -60; G.ship.angle = -0.58;
+    G.cam.x = -1748; G.cam.y = -762; G.cam.zoom = 1.05;
     G.fuel = 74; G.energy = 86; G.hull = 96; G.time = 412; G.score = 1450;
     v.discovered = true; v.scanned = true; v.artifactTaken = true; v.visited = true;
     const c = byName('Cindral'); c.discovered = true; c.scanned = true;
@@ -1560,33 +1569,33 @@ function stageGame(name) {
     addLog('ARTIFACT SECURED: the Star Seed (1/5).', 'artifact');
     addLog('Scan Cindral: ARTIFACT SIGNATURE — the Sun Relic is here!', 'artifact');
     addLog('Target set: Cindral. Follow the gold arrow.');
-    for (let i = 0; i < 26; i++) G.particles.push({ x: G.ship.x - Math.cos(G.ship.angle) * (20 + i * 7), y: G.ship.y - Math.sin(G.ship.angle) * (20 + i * 7) + (Math.random() - 0.5) * 8, vx: -40, vy: 20, life: 0.9, maxLife: 0.9, color: '#22d3ee', size: 3.4 - i * 0.07 });
-    G.ship.thrust = true;
+    G.stagedThrust = true; trail(30);
   } else if (name === 'surface') {
     const c = byName('Cindral');
     c.discovered = true; c.scanned = true;
     const v = byName('Verdania'); v.discovered = true; v.scanned = true; v.artifactTaken = true; v.visited = true;
     G.fuel = 58; G.energy = 79; G.hull = 88; G.time = 689; G.score = 1620;
     G.mode = 'surface'; G.surface = buildSurface(c);
-    G.surface.roverX = 1560; G.surface.roverVX = 130; G.surface.camX = 1560 - W / 2;
+    G.surface.roverX = 1680; G.surface.roverVX = 60; G.surface.camX = 1330;
     addLog('Landed on Cindral (Lava World). Drive with A/D — E to take off.', 'good');
     addLog('Fuel crystal harvested (+18 fuel).', 'good');
     addLog('Scan Cindral: ARTIFACT SIGNATURE — the Sun Relic is here!', 'artifact');
+    showBanner('CINDRAL', 'Lava World — an artifact waits in the ruins', 6000);
   } else if (name === 'artifact') {
     const n = byName('Nyxara');
     ['Verdania', 'Cindral'].forEach(nm => { const q = byName(nm); q.discovered = true; q.scanned = true; q.artifactTaken = true; q.visited = true; });
     n.discovered = true; n.scanned = true;
     G.fuel = 63; G.energy = 91; G.hull = 93; G.time = 1184; G.score = 3150;
     G.mode = 'surface'; G.surface = buildSurface(n);
-    G.surface.roverX = G.surface.artifactX - 30; G.surface.roverVX = 0; G.surface.camX = clamp(G.surface.roverX - W / 2, 0, Math.max(0, G.surface.width - W));
-    collectArtifact(n);
-    burst(G.surface.artifactX, terrainY(G.surface.artifactX) - 60, 40, '#fcd34d', 170, 1.3, 3.5);
-    burst(G.surface.artifactX, terrainY(G.surface.artifactX) - 60, 22, '#fef3c7', 110, 1.1, 2.5);
+    G.surface.roverX = G.surface.artifactX - 32; G.surface.roverVX = 0; G.surface.camX = 1400;
     addLog('Landed on Nyxara (Crystal World).', 'good');
+    collectArtifact(n);
+    burst(G.surface.artifactX, terrainY(G.surface.artifactX) - 60, 44, '#fcd34d', 170, 2.2, 3.5);
+    burst(G.surface.artifactX, terrainY(G.surface.artifactX) - 60, 24, '#fef3c7', 110, 1.9, 2.5);
   } else if (name === 'log') {
     const a = byName('Aurelia');
-    G.ship.x = a.x - 640; G.ship.y = a.y - 260; G.ship.vx = 60; G.ship.vy = 30; G.ship.angle = 0.35;
-    G.cam.x = G.ship.x; G.cam.y = G.ship.y; G.cam.zoom = 0.9;
+    G.ship.x = 600; G.ship.y = 1720; G.ship.vx = 60; G.ship.vy = 20; G.ship.angle = 0.32;
+    G.cam.x = 641; G.cam.y = 1853; G.cam.zoom = 0.85;
     G.fuel = 47; G.energy = 68; G.hull = 81; G.time = 1547; G.score = 3380;
     ['Verdania', 'Cindral', 'Glaciem'].forEach(nm => { const q = byName(nm); q.discovered = true; q.scanned = true; q.artifactTaken = true; q.visited = true; });
     a.discovered = true; a.scanned = true;
@@ -1602,6 +1611,7 @@ function stageGame(name) {
     addLog('Discovered Nyxara — Crystal World. Singing crystals in violet dusk.', 'discovery');
     addLog('Target set: Aurelia. Follow the gold arrow.');
     $('planet-panel').classList.add('open');
+    G.stagedThrust = true; trail(24);
   }
   renderPlanetPanel(); updateHUD(true);
 }
@@ -1624,7 +1634,7 @@ let lastT = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
   let dt = (now - lastT) / 1000; lastT = now;
-  dt = Math.min(dt, 0.05);
+  dt = clamp(dt, 0, 0.05); /* rAF timestamps can precede lastT on the first frame */
   update(dt);
   render();
   if (G.mode !== 'title') updateHUD(false);

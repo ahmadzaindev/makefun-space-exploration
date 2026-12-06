@@ -40,7 +40,7 @@
     "command": "node main.ts",
     "node": ">=22.18 (type stripping) or 24",
     "source": "src/index.html",
-    "outputBytes": 100589,
-    "builtAt": "2026-12-06T11:16:27.543Z"
+    "outputBytes": 101109,
+    "builtAt": "2026-12-06T11:21:58.469Z"
   }
 }
