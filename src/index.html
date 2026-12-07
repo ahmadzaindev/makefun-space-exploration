@@ -40,14 +40,14 @@
   #status-meta b { color: #fff; }
   #warn-line { margin-top: 6px; font-size: 11px; min-height: 14px; color: #fbbf24; letter-spacing: 0.4px; }
   /* ---- objective + minimap (top-right) ---- */
-  #hud-right { top: 14px; right: 14px; width: 216px; text-align: center; }
+  #hud-right { top: 14px; right: 14px; width: 222px; text-align: center; }
   #objective { font-size: 12.5px; line-height: 1.45; color: #e2e8f0; margin-bottom: 8px; }
   #objective b { color: #fbbf24; }
-  #minimap { width: 188px; height: 188px; border-radius: 50%; border: 1px solid rgba(94,234,212,0.4); background: #04060d; box-shadow: 0 0 18px rgba(34,211,238,0.18) inset; }
+  #minimap { width: 164px; height: 164px; border-radius: 50%; border: 1px solid rgba(94,234,212,0.4); background: #04060d; box-shadow: 0 0 18px rgba(34,211,238,0.18) inset; }
   #target-line { margin-top: 7px; font-size: 11.5px; color: #7dd3fc; min-height: 15px; }
   /* ---- discovery log (bottom-left) ---- */
   #hud-log { left: 14px; bottom: 14px; width: 340px; max-width: 44vw; }
-  #log-list { list-style: none; height: 128px; overflow-y: auto; font-size: 12px; line-height: 1.5; scrollbar-width: thin; scrollbar-color: rgba(94,234,212,0.4) transparent; }
+  #log-list { list-style: none; height: 148px; overflow-y: auto; font-size: 12px; line-height: 1.5; scrollbar-width: thin; scrollbar-color: rgba(94,234,212,0.4) transparent; }
   #log-list::-webkit-scrollbar { width: 5px; }
   #log-list::-webkit-scrollbar-thumb { background: rgba(94,234,212,0.35); border-radius: 3px; }
   #log-list li { padding: 1px 0; color: #cbd5e1; }
@@ -137,9 +137,38 @@
   .rating { font-size: 15px; color: #7dd3fc; margin-bottom: 6px; }
   .rating b { font-size: 30px; color: #fde68a; text-shadow: 0 0 16px rgba(251,191,36,0.7); }
   .fine { font-size: 11px; color: #64748b; margin-top: 14px; }
+  /* ---- mission tracker (win checklist) ---- */
+  #mission-list { list-style: none; text-align: left; margin: 2px 0 7px; font-size: 11px; line-height: 1.45; }
+  #mission-list li { color: #94a3b8; padding: 1px 0; }
+  #mission-list li .box { display: inline-block; width: 13px; height: 13px; margin-right: 6px; border: 1.5px solid rgba(148,163,184,0.55); border-radius: 3px; vertical-align: -2px; text-align: center; line-height: 11px; font-size: 10px; color: #052e16; }
+  #mission-list li.done { color: #6ee7b7; }
+  #mission-list li.done .box { background: #34d399; border-color: #6ee7b7; }
+  #mission-list li.now { color: #fef3c7; font-weight: 700; }
+  #mission-list li.now .box { border-color: #fbbf24; box-shadow: 0 0 7px rgba(251,191,36,0.55); }
+  /* ---- tutorial coach bar ---- */
+  #coach {
+    position: absolute; left: 50%; bottom: 182px; transform: translateX(-50%);
+    background: rgba(8,20,38,0.90); border: 1px solid rgba(103,232,249,0.55); color: #e0f2fe;
+    border-radius: 10px; padding: 8px 16px; font-size: 13px; z-index: 6; text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6); display: none; max-width: 560px;
+  }
+  #coach b { color: #fde68a; }
+  #coach .dots { display: block; margin-top: 3px; font-size: 10px; letter-spacing: 3px; color: #67e8f9; }
+  /* ---- rover upgrade chips ---- */
+  #upgrade-row { display: flex; align-items: center; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+  #upgrade-row .bar-label { width: 46px; }
+  .up-chip { flex: 1 1 30%; text-align: center; font-size: 8.5px; font-weight: 800; letter-spacing: 0.6px; padding: 2px 5px; border-radius: 20px; border: 1px solid rgba(148,163,184,0.35); color: #64748b; background: rgba(15,23,42,0.85); }
+  .up-chip.on { color: #ecfeff; border-color: rgba(103,232,249,0.8); background: linear-gradient(180deg, rgba(8,145,178,0.75), rgba(14,116,144,0.75)); box-shadow: 0 0 9px rgba(34,211,238,0.4); }
+  /* ---- title: how to win ---- */
+  .win-strip { margin: 0 auto 14px; max-width: 560px; background: linear-gradient(180deg, rgba(217,119,6,0.20), rgba(217,119,6,0.08)); border: 1px solid rgba(251,191,36,0.55); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; color: #fef3c7; }
+  .win-strip b { color: #fde68a; letter-spacing: 1.5px; }
+  .steps-row { display: flex; gap: 8px; justify-content: center; margin: 0 auto 16px; max-width: 600px; flex-wrap: wrap; }
+  .step-card { flex: 1; min-width: 150px; background: rgba(15,23,42,0.75); border: 1px solid rgba(103,232,249,0.30); border-radius: 10px; padding: 9px 10px; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+  .step-card b { display: block; color: #67e8f9; font-size: 12.5px; letter-spacing: 1px; margin-bottom: 2px; }
+  .step-card .key { color: #fde68a; font-weight: 800; }
   @media (max-width: 900px) {
     #hud-log { display: none; }
-    #hud-right { width: 170px; } #minimap { width: 144px; height: 144px; }
+    #hud-right { width: 170px; } #minimap { width: 130px; height: 130px; }
     #hud-status { width: 210px; } #planet-panel { left: 14px; top: 240px; }
     .game-title { font-size: 40px; letter-spacing: 6px; }
   }
@@ -158,6 +187,7 @@
       <span class="pip" id="pip-0"></span><span class="pip" id="pip-1"></span><span class="pip" id="pip-2"></span><span class="pip" id="pip-3"></span><span class="pip" id="pip-4"></span>
       <span class="mono" id="artifact-count" style="font-size:12px;color:#fcd34d">0/5</span>
     </div>
+    <div id="upgrade-row"><span class="bar-label">Rover</span><span class="up-chip" id="up-turbo">TURBO</span><span class="up-chip" id="up-shield">SHIELD</span><span class="up-chip" id="up-siphon">SIPHON</span><span class="up-chip" id="up-scanner">SCANNER</span></div>
     <div id="status-meta"><span>Score <b class="mono" id="score-val">0</b></span><span>Time <b class="mono" id="time-val">00:00</b></span><span>Speed <b class="mono" id="speed-val">0</b></span></div>
     <div id="warn-line"></div>
   </div>
@@ -165,6 +195,7 @@
   <div class="panel" id="hud-right">
     <h3>Mission</h3>
     <div id="objective">Recover the <b>5 lost artifacts</b>, then return to <b>Meridian Station</b>.</div>
+    <ul id="mission-list"></ul>
     <canvas id="minimap" width="376" height="376"></canvas>
     <div id="target-line" class="mono"></div>
   </div>
@@ -195,6 +226,7 @@
     <div id="planet-rows"></div>
   </div>
 
+  <div id="coach"></div>
   <div id="prompt"></div>
   <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
 
@@ -203,6 +235,12 @@
       <div class="game-title">VOIDWARD</div>
       <div class="game-sub">Deep Space Artifact Survey</div>
       <p class="story">A century ago the survey fleet <b>Meridian Dawn</b> vanished, scattering <b>five artifacts</b> across the Meridian Reach. You pilot the last survey ship. Chart eight worlds, land on alien soil, recover every artifact &mdash; and bring them home before your hull or fuel gives out.</p>
+      <div class="win-strip"><b>&#9733; HOW TO WIN &#9733;</b><br>Recover all <b>5 artifacts</b> &rarr; fly home &amp; <b>dock at Meridian Station</b>. Run out of hull or fuel and the survey ends.</div>
+      <div class="steps-row">
+        <div class="step-card"><b>1 &middot; FLY</b>Hold <span class="key">W</span> or <span class="key">Mouse</span> to thrust. Follow the <span class="key">gold arrow</span> to your target world.</div>
+        <div class="step-card"><b>2 &middot; SCAN &amp; LAND</b>Press <span class="key">F</span> to scan for artifacts. Slow down with <span class="key">S</span>, then <span class="key">E</span> to land.</div>
+        <div class="step-card"><b>3 &middot; DRIVE &amp; DOCK</b>Drive the rover (<span class="key">A</span><span class="key">D</span>) to the glowing ruins, grab the artifact, take off (<span class="key">E</span>) and dock home to win.</div>
+      </div>
       <div class="controls-grid">
         <span><b>W</b> / <b>&uarr;</b> / hold <b>Mouse</b> &mdash; thrust</span><span><b>Mouse</b> &mdash; aim ship</span>
         <span><b>A</b> <b>D</b> / <b>&larr;</b> <b>&rarr;</b> &mdash; steer</span><span><b>S</b> / <b>&darr;</b> &mdash; brake</span>
@@ -211,7 +249,7 @@
         <span><b>Tab</b> &mdash; planet chart</span><span><b>P</b> pause &middot; <b>M</b> mute &middot; <b>T</b> tow</span>
       </div>
       <button class="big-btn gold" id="btn-start">BEGIN SURVEY</button>
-      <div class="fine">Tip: approach a planet slowly to land. Refuel and repair free at Meridian Station. Watch for the derelict in the asteroid field&hellip;</div>
+      <div class="fine">Ion storms, comets and meteor showers roam the Reach &mdash; and every world hides a <b>rover upgrade pod</b>. Refuel and repair free at Meridian Station. Watch for the derelict in the asteroid field&hellip;</div>
     </div>
   </div>
 
@@ -234,6 +272,7 @@
         <span><b>W</b> / hold <b>Mouse</b> &mdash; thrust</span><span><b>A</b><b>D</b> steer &middot; <b>S</b> brake</span>
         <span><b>E</b> land / dock / take off</span><span><b>F</b> scan &middot; <b>Tab</b> chart</span>
         <span><b>Shift</b> boost</span><span><b>T</b> emergency tow (2 uses)</span>
+        <span>Drive over a glowing pod to upgrade the rover</span><span>Scan during a comet flyby for a bonus</span>
       </div>
       <button class="big-btn" id="btn-resume">RESUME</button>
       <div style="margin-top:10px"><button id="btn-restart2">Restart mission</button></div>
@@ -332,10 +371,28 @@ const SURFACE_THEMES = {
   lava:    { sky: ['#1c0a02', '#7c2d12', '#ea580c'], ground: ['#6b5d54', '#292524'], hill: '#453a33', sun: '#fdba74', dark: true },
   ice:     { sky: ['#0c2a4d', '#3b82c4', '#dbeafe'], ground: ['#e0f2fe', '#7dd3fc'], hill: '#93c5fd', sun: '#ffffff', dark: false },
   desert:  { sky: ['#451a03', '#d97706', '#fde68a'], ground: ['#d97706', '#92400e'], hill: '#b45309', sun: '#fff7ed', dark: false },
-  crystal: { sky: ['#2e1065', '#7e22ce', '#e9d5ff'], ground: ['#4c1d95', '#2e1065'], hill: '#5b21b6', sun: '#f5d0fe', dark: true },
+  crystal: { sky: ['#2e1065', '#7e22ce', '#e9d5ff'], ground: ['#6d28d9', '#3b0764'], hill: '#5b21b6', sun: '#f5d0fe', dark: true },
   rocky:   { sky: ['#111827', '#4b5563', '#d1d5db'], ground: ['#78716c', '#44403c'], hill: '#57534e', sun: '#f3f4f6', dark: true },
   shadow:  { sky: ['#020617', '#1e1b4b', '#312e81'], ground: ['#312e81', '#0f172a'], hill: '#1e293b', sun: '#a5b4fc', dark: true }
 };
+
+/* Rover upgrades: one pod per world, permanent once collected. */
+const UPGRADE_DEFS = {
+  turbo:   { chip: 'TURBO',   name: 'Turbo Wheels',  desc: 'Rover speed +35%' },
+  shield:  { chip: 'SHIELD',  name: 'Aegis Plating', desc: 'Vent damage halved' },
+  siphon:  { chip: 'SIPHON',  name: 'Crystal Siphon', desc: 'Fuel crystals give +30 fuel' },
+  scanner: { chip: 'SCANNER', name: 'Ruin Scanner',  desc: 'Beacon + arrow guide you to the ruins' }
+};
+const PLANET_UPGRADE = ['siphon', 'shield', 'scanner', 'turbo', 'scanner', 'turbo', 'siphon', 'shield'];
+const PLANET_MOONS = { Verdania: 2, Aurelia: 1, Glaciem: 1, Nyxara: 1, Solenne: 1 };
+const TUTORIAL_TEXT = [
+  '<b>Step 1/5 — Fly:</b> hold <b>W</b> or the <b>mouse</b> to thrust. Follow the gold arrow to Verdania.',
+  '<b>Step 2/5 — Scan:</b> when close to a world, press <b>F</b> to scan for an artifact signature.',
+  '<b>Step 3/5 — Land:</b> brake with <b>S</b> until slow, then press <b>E</b> to land on the surface.',
+  '<b>Step 4/5 — Drive:</b> steer the rover with <b>A</b>/<b>D</b> to the glowing ruins. Grab fuel crystals and the upgrade pod on the way!',
+  '<b>Step 5/5 — Repeat:</b> press <b>E</b> to take off. Recover all <b>5 artifacts</b> — scan each world first (F).',
+  '<b>Final step — Dock:</b> all artifacts aboard! Fly to <b>Meridian Station</b>, slow down and press <b>E</b> to win.'
+];
 
 /* ---------------- game state ---------------- */
 const canvas = document.getElementById('game');
@@ -353,7 +410,10 @@ const G = {
   scanCd: 0, flareT: 90, flareWarned: false, flareActive: 0,
   strandedT: -1, towsLeft: 2, alarmCd: 0, boundaryCd: 0, idleT: 0,
   stats: { discoveries: 0, scans: 0, landings: 0, pickups: 0, tows: 0 },
-  endInfo: null
+  endInfo: null,
+  tutorial: { step: 0, done: false }, upgrades: {}, missionSig: '',
+  eventT: 38, event: null, comet: null, meteors: [], meteorT: 0,
+  signalPulse: null, shooters: [], shooterT: 2, trail: []
 };
 function artifactCount() { return G.planets.filter(p => p.artifact && p.artifactTaken).length; }
 
@@ -378,7 +438,7 @@ function genWorld() {
   G.stars = [];
   for (let layer = 0; layer < 3; layer++) {
     const arr = [];
-    for (let i = 0; i < 130; i++) arr.push({ x: rng() * 1600, y: rng() * 1600, r: 0.6 + rng() * (layer + 1) * 0.55, tw: rng() * TAU, warm: rng() < 0.18 });
+    for (let i = 0; i < 130; i++) arr.push({ x: rng() * 1600, y: rng() * 1600, r: 0.6 + rng() * (layer + 1) * 0.55, tw: rng() * TAU, warm: rng() < 0.18, tint: Math.floor(rng() * 4), sparkle: rng() < 0.06 });
     G.stars.push({ par: [0.12, 0.3, 0.55][layer], arr });
   }
   G.nebulae = [
@@ -493,12 +553,18 @@ function startGame() {
   G.strandedT = -1; G.towsLeft = 2; G.alarmCd = 0;
   G.stats = { discoveries: 0, scans: 0, landings: 0, pickups: 0, tows: 0 };
   G.endInfo = null;
+  G.tutorial = { step: 0, done: false }; G.upgrades = {}; G.missionSig = '';
+  G.eventT = 38; G.event = null; G.comet = null; G.meteors = []; G.meteorT = 0;
+  G.signalPulse = null; G.shooters = []; G.shooterT = 2; G.trail = [];
+  G.target = G.planets[0]; /* first objective: Verdania — the gold arrow leads the way */
   logList.innerHTML = '';
   $('title-screen').classList.add('hidden'); $('end-screen').classList.add('hidden'); $('pause-screen').classList.add('hidden');
   addLog('Survey KV-1 launched from Meridian Station.', 'good');
-  addLog('Objective: recover 5 artifacts hidden on the charted worlds.');
-  addLog('Press Tab for the planet chart. Click a world to set a target.');
-  showBanner('THE SURVEY BEGINS', 'Recover 5 artifacts — then bring them home', 3400);
+  addLog('HOW TO WIN: recover 5 artifacts, then dock at Meridian Station.', 'artifact');
+  addLog('Target set: Verdania. Follow the gold arrow — scan (F), land (E), drive the rover.');
+  addLog('Press Tab for the planet chart. Every world hides a rover upgrade pod.');
+  showBanner('THE SURVEY BEGINS', 'Recover 5 artifacts — then dock home to win', 3400);
+  updateCoach();
   renderPlanetPanel(); updateHUD(true);
 }
 function damage(amount, why) {
@@ -510,7 +576,8 @@ function damage(amount, why) {
   if (G.hull <= 0) gameOver('hull');
 }
 function gameOver(reason) {
-  G.mode = 'over'; AudioSys.setThrust(false); AudioSys.lose();
+  G.mode = 'over'; G.tutorial.done = true; updateCoach();
+  AudioSys.setThrust(false); AudioSys.lose();
   burst(G.ship.x, G.ship.y, 70, '#fb923c', 260, 1.4, 4); burst(G.ship.x, G.ship.y, 40, '#f87171', 180, 1.1, 3);
   const got = artifactCount();
   $('end-title').textContent = reason === 'stranded' ? 'ADRIFT IN THE VOID' : 'SHIP LOST';
@@ -528,7 +595,8 @@ function gameOver(reason) {
   addLog('Signal lost. Survey ended.', 'warn');
 }
 function winGame() {
-  G.mode = 'win'; AudioSys.setThrust(false); AudioSys.win();
+  G.mode = 'win'; G.tutorial.done = true; updateCoach();
+  AudioSys.setThrust(false); AudioSys.win();
   const timeBonus = Math.max(0, Math.round(1800 - G.time)) * 2;
   const hullBonus = Math.round(G.hull) * 5, fuelBonus = Math.round(G.fuel) * 3;
   const total = G.score + timeBonus + hullBonus + fuelBonus;
@@ -560,6 +628,119 @@ function emergencyTow() {
   AudioSys.dock();
 }
 
+/* ---------------- tutorial coach + mission tracker ---------------- */
+function setTutorial(step) {
+  if (G.tutorial.done) return;
+  if (step > G.tutorial.step) { G.tutorial.step = Math.min(step, 5); updateCoach(); }
+}
+function updateCoach() {
+  const c = $('coach');
+  const show = !G.tutorial.done && (G.mode === 'space' || G.mode === 'surface');
+  const panelOpen = $('planet-panel').classList.contains('open');
+  const sig = show ? G.tutorial.step + '|' + G.mode + '|' + panelOpen : 'off';
+  if (sig === G._coachSig) return;
+  G._coachSig = sig;
+  c.style.left = panelOpen ? 'calc(50% + 175px)' : '50%';
+  c.style.bottom = G.mode === 'surface' ? '300px' : '182px';
+  c.style.display = show ? 'block' : 'none';
+  if (!show) return;
+  const st = G.tutorial.step;
+  let dots = '';
+  for (let i = 0; i < 6; i++) dots += (i <= st ? '●' : '○') + (i < 5 ? ' ' : '');
+  c.innerHTML = TUTORIAL_TEXT[st] + '<span class="dots">' + dots + '</span>';
+}
+function updateMission() {
+  const got = artifactCount();
+  const steps = [
+    { label: 'Reach a charted world', done: G.stats.discoveries > 0 },
+    { label: 'Scan a planet (F)', done: G.stats.scans > 0 },
+    { label: 'Land & drive the rover (E)', done: G.stats.landings > 0 },
+    { label: 'Recover 5 artifacts (' + got + '/5)', done: got >= 5 },
+    { label: 'Dock at Meridian Station to WIN', done: G.mode === 'win' }
+  ];
+  const nowIdx = steps.findIndex(st => !st.done);
+  const sig = steps.map(st => st.done ? '1' : '0').join('') + '|' + got;
+  if (sig === G.missionSig) return;
+  G.missionSig = sig;
+  $('mission-list').innerHTML = steps.map((st, i) =>
+    '<li class="' + (st.done ? 'done' : (i === nowIdx ? 'now' : '')) + '"><span class="box">' + (st.done ? '✓' : '') + '</span>' + st.label + '</li>'
+  ).join('');
+}
+
+/* ---------------- random Reach events ---------------- */
+function triggerEvent(kind) {
+  if (G.mode !== 'space') return;
+  const kinds = ['ion', 'comet', 'signal', 'supply', 'meteors'];
+  kind = kind || kinds[Math.floor(Math.random() * kinds.length)];
+  if (kind === 'ion') {
+    G.event = { kind: 'ion', t: 12, dir: Math.random() * TAU };
+    addLog('Ion storm sweeping the Reach! Crosswinds will push the ship for 12s.', 'warn');
+    showBanner('ION STORM', 'Crosswinds push your ship — compensate with thrust', 2600);
+    AudioSys.alarm();
+  } else if (kind === 'comet') {
+    const a = Math.random() * TAU;
+    G.comet = { x: G.ship.x + Math.cos(a) * 900, y: G.ship.y + Math.sin(a) * 900, vx: -Math.cos(a) * 190 + (Math.random() - 0.5) * 60, vy: -Math.sin(a) * 190 + (Math.random() - 0.5) * 60, life: 30, scanned: false };
+    addLog('Comet flyby! Scan any planet (F) while it passes for a +150 bonus and full energy.', 'discovery');
+    showBanner('COMET FLYBY', 'Scan a planet now for +150 score and full energy', 2800);
+    AudioSys.scan();
+  } else if (kind === 'signal') {
+    const hidden = G.planets.filter(pl => pl.artifact && !pl.artifactTaken && !pl.scanned);
+    if (hidden.length) {
+      const pl = hidden[Math.floor(Math.random() * hidden.length)];
+      G.signalPulse = { planet: pl, t: 22 }; G.target = pl;
+      addLog('Ancient signal triangulated: the ' + pl.artifact + ' rests on ' + pl.name + '! Target set.', 'artifact');
+      showBanner('ANCIENT SIGNAL', 'The ' + pl.artifact + ' is on ' + pl.name + ' — follow the arrow', 3000);
+    } else { addScore(100, G.ship.x, G.ship.y - 30, '+100 SIGNAL DECODED'); addLog('Ancient signal decoded: star-chart fragment recovered (+100).', 'good'); }
+    AudioSys.artifact();
+  } else if (kind === 'supply') {
+    const a = Math.random() * TAU, d = 260 + Math.random() * 160;
+    G.pickups.push({ x: G.ship.x + Math.cos(a) * d, y: G.ship.y + Math.sin(a) * d, kind: 'fuel', taken: false, phase: Math.random() * TAU, bonus: true });
+    G.pickups.push({ x: G.ship.x + Math.cos(a + 2.2) * d, y: G.ship.y + Math.sin(a + 2.2) * d, kind: 'repair', taken: false, phase: Math.random() * TAU, bonus: true });
+    addLog('Meridian supply drop deployed nearby: bonus fuel + repair canisters!', 'good');
+    showBanner('SUPPLY DROP', 'Bonus fuel and repair canisters nearby', 2600);
+    AudioSys.pickup();
+  } else if (kind === 'meteors') {
+    G.event = { kind: 'meteors', t: 10 }; G.meteorT = 0;
+    addLog('Meteor shower! Dodge the streaks — grazes damage the hull.', 'warn');
+    showBanner('METEOR SHOWER', 'Keep moving — dodge the falling rocks', 2600);
+    AudioSys.alarm();
+  }
+}
+function updateEvents(dt) {
+  if (G.staged) return;
+  G.eventT -= dt;
+  if (G.eventT <= 0) { triggerEvent(); G.eventT = 45 + Math.random() * 25; }
+  if (G.signalPulse) { G.signalPulse.t -= dt; if (G.signalPulse.t <= 0) G.signalPulse = null; }
+  if (G.comet) {
+    const c = G.comet;
+    c.x += c.vx * dt; c.y += c.vy * dt; c.life -= dt;
+    G.particles.push({ x: c.x, y: c.y, vx: -c.vx * 0.25 + (Math.random() - 0.5) * 30, vy: -c.vy * 0.25 + (Math.random() - 0.5) * 30, life: 0.9, maxLife: 0.9, color: '#a5f3fc', size: 3 });
+    if (c.life <= 0) { G.comet = null; addLog('The comet fades into the dark.'); }
+  }
+  if (G.event) {
+    G.event.t -= dt;
+    if (G.event.kind === 'ion') {
+      const f = 55;
+      G.ship.vx += Math.cos(G.event.dir) * f * dt; G.ship.vy += Math.sin(G.event.dir) * f * dt;
+      if (Math.random() < 0.6) G.particles.push({ x: G.ship.x + (Math.random() - 0.5) * 700, y: G.ship.y + (Math.random() - 0.5) * 500, vx: Math.cos(G.event.dir) * 320, vy: Math.sin(G.event.dir) * 320, life: 0.4, maxLife: 0.4, color: '#7dd3fc', size: 2 });
+    } else if (G.event.kind === 'meteors') {
+      G.meteorT -= dt;
+      if (G.meteorT <= 0) {
+        G.meteorT = 0.65;
+        const a = Math.random() * TAU;
+        const tx = G.ship.x + (Math.random() - 0.5) * 520, ty = G.ship.y + (Math.random() - 0.5) * 520;
+        G.meteors.push({ x: tx + Math.cos(a) * 620, y: ty + Math.sin(a) * 620, vx: -Math.cos(a) * 430, vy: -Math.sin(a) * 430, life: 2.2 });
+      }
+    }
+    if (G.event.t <= 0) { addLog(G.event.kind === 'ion' ? 'The ion storm passes. Skies clear.' : 'The meteor shower ends.'); G.event = null; }
+  }
+  for (const m of G.meteors) {
+    m.x += m.vx * dt; m.y += m.vy * dt; m.life -= dt;
+    if (m.life > 0 && dist(G.ship.x, G.ship.y, m.x, m.y) < 26) { m.life = 0; damage(3, 'Meteor graze!'); burst(m.x, m.y, 12, '#fb923c', 140, 0.5, 3); }
+  }
+  G.meteors = G.meteors.filter(m => m.life > 0);
+}
+
 /* ---------------- interactions ---------------- */
 function nearestPlanet(maxD) {
   let best = null, bd = 1e9;
@@ -577,6 +758,12 @@ function scanNearest() {
   if (!p.discovered) discoverPlanet(p);
   if (p.scanned) { addLog('Scan ' + p.name + ': no new data.'); return; }
   p.scanned = true; addScore(25, p.x, p.y - p.r - 16, '+25 SCAN');
+  setTutorial(2);
+  if (G.comet && !G.comet.scanned) {
+    G.comet.scanned = true; G.energy = 100;
+    addScore(150, p.x, p.y - p.r - 34, '+150 COMET BONUS');
+    addLog('Comet bonus! The scan rode the comet tail: +150 score, energy full.', 'artifact');
+  }
   if (p.artifact && !p.artifactTaken) addLog('Scan ' + p.name + ': ARTIFACT SIGNATURE — the ' + p.artifact + ' is here!', 'artifact');
   else if (p.artifact && p.artifactTaken) addLog('Scan ' + p.name + ': artifact already recovered.', 'good');
   else if (p.name === 'Ferrum') addLog('Scan Ferrum: dense fuel-crystal deposits on the surface.', 'discovery');
@@ -640,6 +827,7 @@ function buildSurface(p) {
   const surf = {
     planet: p, width: 2800, roverX: 230, roverVX: 0, wheel: 0, camX: 0,
     landerX: 170, artifactX: 2260, cacheX: 2260, cacheTaken: false, takeoffT: -1, dustT: 0,
+    pod: { x: 1350 + Math.floor(rng() * 260), type: PLANET_UPGRADE[p.idx], taken: !!G.upgrades[PLANET_UPGRADE[p.idx]] },
     terr: { a1: 26 + rng() * 22, f1: 0.004 + rng() * 0.003, p1: rng() * TAU, a2: 12 + rng() * 12, f2: 0.011 + rng() * 0.006, p2: rng() * TAU, a3: 4 + rng() * 5, f3: 0.03 + rng() * 0.02, p3: rng() * TAU },
     crystals: [], rocks: [], vents: [], ridges: []
   };
@@ -663,6 +851,7 @@ function terrainY(x) {
 function finishLanding(p) {
   G.mode = 'surface'; G.surface = buildSurface(p); G.stats.landings++;
   if (!p.visited) { p.visited = true; addScore(50, G.ship.x, G.ship.y, '+50 FIRST LANDING'); }
+  setTutorial(3);
   addLog('Landed on ' + p.name + ' (' + p.type + '). Drive with A/D — E to take off.', 'good');
   showBanner(p.name.toUpperCase(), p.type + (p.artifact && !p.artifactTaken ? ' — an artifact waits in the ruins' : ''), 3000);
   burst(G.surface.roverX, terrainY(G.surface.roverX), 26, '#d6d3d1', 90, 0.9, 3);
@@ -679,6 +868,10 @@ function finishTakeOff() {
   G.ship.vx = Math.cos(a) * 70; G.ship.vy = Math.sin(a) * 70; G.ship.angle = a;
   G.surface = null; G.mode = 'space';
   addLog('Back in orbit above ' + p.name + '.', 'good');
+  if (!G.tutorial.done && G.tutorial.step >= 4 && artifactCount() >= 1) {
+    G.tutorial.done = true; updateCoach();
+    addLog('Tutorial complete — the Reach is yours, pilot. ' + (5 - artifactCount()) + ' artifact(s) to go.', 'good');
+  }
 }
 function collectArtifact(p) {
   p.artifactTaken = true;
@@ -687,8 +880,18 @@ function collectArtifact(p) {
   addLog('ARTIFACT SECURED: the ' + p.artifact + ' (' + got + '/5).', 'artifact');
   showBanner('ARTIFACT SECURED', 'The ' + p.artifact + ' — ' + got + ' of 5 recovered', 3800);
   AudioSys.artifact();
-  if (got >= 5) { addLog('All five artifacts aboard! Return to Meridian Station and dock (E).', 'artifact'); G.target = null; }
+  if (got >= 5) { G.tutorial.done = false; G.tutorial.step = 5; G._coachSig = ''; updateCoach(); addLog('All five artifacts aboard! Return to Meridian Station and dock (E).', 'artifact'); G.target = null; }
+  else setTutorial(4);
   renderPlanetPanel();
+}
+function collectUpgrade() {
+  const s = G.surface, type = s.pod.type, def = UPGRADE_DEFS[type];
+  s.pod.taken = true; G.upgrades[type] = true;
+  addScore(200);
+  addLog('ROVER UPGRADE: ' + def.name + ' installed — ' + def.desc + '.', 'artifact');
+  showBanner('ROVER UPGRADED', def.name + ' — ' + def.desc, 3200);
+  AudioSys.artifact();
+  burst(s.pod.x, terrainY(s.pod.x) - 24, 30, '#67e8f9', 150, 1.0, 3);
 }
 function collectCache(p) {
   const s = G.surface; s.cacheTaken = true;
@@ -700,8 +903,19 @@ function collectCache(p) {
 }
 
 /* ---------------- update ---------------- */
+function updateShooters(dt) {
+  G.shooterT -= dt;
+  if (G.shooterT <= 0) {
+    G.shooterT = 3.5 + Math.random() * 6;
+    const fromLeft = Math.random() < 0.5;
+    G.shooters.push({ x: fromLeft ? -40 : W + 40, y: Math.random() * H * 0.45, vx: (fromLeft ? 1 : -1) * (520 + Math.random() * 260), vy: 150 + Math.random() * 120, life: 1.4 });
+  }
+  for (const sh of G.shooters) { sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.life -= dt; }
+  G.shooters = G.shooters.filter(sh => sh.life > 0);
+}
 function update(dt) {
   if (G.paused) return;
+  updateShooters(dt);
   if (G.mode === 'title') { G.idleT += dt; updateParticles(dt); return; }
   if (G.mode === 'win' || G.mode === 'over') { updateParticles(dt); updateFloaters(dt); return; }
   G.time += dt;
@@ -825,11 +1039,19 @@ function updateSpace(dt) {
     if (pk.taken) continue;
     if (dist(s.x, s.y, pk.x, pk.y) < 36) {
       pk.taken = true; G.stats.pickups++; AudioSys.pickup();
+      if (pk.bonus) addScore(25, pk.x, pk.y - 26, '+25 SUPPLY');
       if (pk.kind === 'fuel') { G.fuel = clamp(G.fuel + 22, 0, 100); addScore(0, pk.x, pk.y - 14, '+22 FUEL'); addLog('Fuel canister recovered (+22).', 'good'); }
       else { G.hull = clamp(G.hull + 28, 0, 100); addScore(0, pk.x, pk.y - 14, '+28 HULL'); addLog('Repair kit applied (+28 hull).', 'good'); }
       burst(pk.x, pk.y, 14, pk.kind === 'fuel' ? '#fbbf24' : '#34d399', 110, 0.6, 3);
     }
   }
+  /* --- Reach events (ion storm, comet, signal, supply, meteors) --- */
+  updateEvents(dt);
+  if (s.thrust) setTutorial(1);
+  /* --- engine trail ribbon --- */
+  if (s.thrust) { G.trail.push({ x: s.x, y: s.y, life: 0.55 }); if (G.trail.length > 30) G.trail.shift(); }
+  for (const tp of G.trail) tp.life -= dt;
+  G.trail = G.trail.filter(tp => tp.life > 0);
   /* --- solar flare --- */
   if (!G.staged) {
     G.flareT -= dt;
@@ -890,12 +1112,13 @@ function updateSurface(dt) {
   }
   const left = keys['a'] || keys['arrowleft'], right = keys['d'] || keys['arrowright'];
   const boost = keys['shift'] && G.energy > 1;
-  const accel = boost ? 340 : 220;
+  const turboMul = G.upgrades.turbo ? 1.35 : 1;
+  const accel = (boost ? 340 : 220) * turboMul;
   if (left) s.roverVX -= accel * dt;
   if (right) s.roverVX += accel * dt;
   if (boost && (left || right)) G.energy = clamp(G.energy - 5 * dt, 0, 100);
   s.roverVX *= Math.pow(0.25, dt);
-  s.roverVX = clamp(s.roverVX, -260, 260);
+  s.roverVX = clamp(s.roverVX, -260 * turboMul, 260 * turboMul);
   s.roverX = clamp(s.roverX + s.roverVX * dt, 40, s.width - 40);
   s.wheel += s.roverVX * dt / 9;
   G.energy = clamp(G.energy + 1.1 * dt, 0, 100);
@@ -905,19 +1128,28 @@ function updateSurface(dt) {
   /* crystals */
   for (const c of s.crystals) {
     if (!c.taken && Math.abs(s.roverX - c.x) < 34) {
-      c.taken = true; G.fuel = clamp(G.fuel + 18, 0, 100); AudioSys.pickup();
-      addLog('Fuel crystal harvested (+18 fuel).', 'good');
+      c.taken = true; const gain = G.upgrades.siphon ? 30 : 18;
+      G.fuel = clamp(G.fuel + gain, 0, 100); AudioSys.pickup();
+      addLog('Fuel crystal harvested (+' + gain + ' fuel' + (G.upgrades.siphon ? ' — Siphon bonus' : '') + ').', 'good');
       burst(c.x, terrainY(c.x) - 14, 12, '#22d3ee', 90, 0.6, 2.5);
     }
   }
   /* vents */
   for (const v of s.vents) {
     if (s.roverX > v.x && s.roverX < v.x + v.w) {
-      G.hull = clamp(G.hull - 3.2 * dt, 0, 100); G.cam.shake = Math.max(G.cam.shake, 3);
+      G.hull = clamp(G.hull - 3.2 * dt * (G.upgrades.shield ? 0.5 : 1), 0, 100); G.cam.shake = Math.max(G.cam.shake, 3);
       if (Math.random() < 0.6) G.particles.push({ x: v.x + Math.random() * v.w, y: terrainY(v.x + v.w / 2) - 4, vx: (Math.random() - 0.5) * 40, vy: -90 - Math.random() * 70, life: 0.5, maxLife: 0.5, color: p.theme === 'lava' ? '#fb923c' : '#a5b4fc', size: 3 });
       if (G.alarmCd <= 0) { addLog(p.theme === 'lava' ? 'Lava vent! The rover is scorching — move!' : 'Radiation vent! Hull degrading — move!', 'warn'); AudioSys.alarm(); G.alarmCd = 4; }
       if (G.hull <= 0) { gameOver('hull'); return; }
     }
+  }
+  /* upgrade pod */
+  if (!s.pod.taken && Math.abs(s.roverX - s.pod.x) < 42) collectUpgrade();
+  /* ambient surface life: embers, snow, spores, dust */
+  if (!G.staged && Math.random() < 0.35) {
+    const ax = s.camX + Math.random() * W, ay = Math.random() * H * 0.75;
+    const amb = { lava: ['#fb923c', -26], ice: ['#ffffff', 34], crystal: ['#d8b4fe', -12], ocean: ['#a7f3d0', -10], desert: ['#fde68a', 8], shadow: ['#a5b4fc', -8], rocky: ['#d6d3d1', 12] }[p.theme];
+    if (amb) G.particles.push({ x: ax, y: ay, vx: (Math.random() - 0.5) * 26, vy: amb[1] + (Math.random() - 0.5) * 14, life: 1.6, maxLife: 1.6, color: amb[0], size: 2 });
   }
   /* artifact / cache */
   if (p.artifact && !p.artifactTaken && Math.abs(s.roverX - s.artifactX) < 46) {
@@ -929,7 +1161,7 @@ function updateSurface(dt) {
   /* camera + prompt (frozen in staged screenshot states) */
   if (!G.staged) s.camX = clamp(lerp(s.camX, s.roverX - W / 2, 1 - Math.pow(0.002, dt)), 0, Math.max(0, s.width - W));
   const distRuins = Math.round(Math.abs(s.roverX - (p.artifact ? s.artifactX : s.cacheX)));
-  if (p.artifact && !p.artifactTaken) setPrompt('Drive to the ruins — ' + distRuins + ' m', '<b>A</b><b>D</b> drive · <b>Shift</b> boost · <b>E</b> take off');
+  if (p.artifact && !p.artifactTaken) setPrompt('Drive to the ruins — ' + distRuins + ' m' + (G.upgrades.scanner ? ' · scanner beacon active' : ''), '<b>A</b><b>D</b> drive · <b>Shift</b> boost · <b>E</b> take off');
   else if (!p.artifact && !s.cacheTaken) setPrompt('Drive to the cache marker — ' + distRuins + ' m', '<b>A</b><b>D</b> drive · <b>Shift</b> boost · <b>E</b> take off');
   else setPrompt('<b>E</b> Take off', p.artifact ? 'Artifact aboard. Back to the stars.' : 'Cache recovered. Back to the stars.');
 }
@@ -968,9 +1200,24 @@ function drawBackground(camX, camY) {
       let x = (st.x + ox) % tile; if (x < 0) x += tile;
       let y = (st.y + oy) % tile; if (y < 0) y += tile;
       const tw = 0.55 + 0.45 * Math.sin(now * 1.7 + st.tw);
-      ctx.fillStyle = st.warm ? 'rgba(254,215,170,' + (0.75 * tw) + ')' : 'rgba(226,240,255,' + (0.8 * tw) + ')';
-      ctx.beginPath(); ctx.arc(x * (W / tile) * 1.15 - 40, y * (H / tile) * 1.15 - 40, st.r, 0, TAU); ctx.fill();
+      const sx2 = x * (W / tile) * 1.15 - 40, sy2 = y * (H / tile) * 1.15 - 40;
+      const tints = ['226,240,255', '254,215,170', '165,243,252', '254,205,211'];
+      ctx.fillStyle = 'rgba(' + tints[st.tint || 0] + ',' + (0.8 * tw) + ')';
+      ctx.beginPath(); ctx.arc(sx2, sy2, st.r, 0, TAU); ctx.fill();
+      if (st.sparkle && tw > 0.82) {
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.55 * tw) + ')'; ctx.lineWidth = 1;
+        const L = st.r * 4.2;
+        ctx.beginPath(); ctx.moveTo(sx2 - L, sy2); ctx.lineTo(sx2 + L, sy2); ctx.moveTo(sx2, sy2 - L); ctx.lineTo(sx2, sy2 + L); ctx.stroke();
+      }
     }
+  }
+  /* shooting stars */
+  for (const sh of G.shooters) {
+    const a = clamp(sh.life, 0, 1);
+    const grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 0.14, sh.y - sh.vy * 0.14);
+    grad.addColorStop(0, 'rgba(255,255,255,' + (0.9 * a) + ')'); grad.addColorStop(1, 'rgba(165,243,252,0)');
+    ctx.strokeStyle = grad; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx * 0.14, sh.y - sh.vy * 0.14); ctx.stroke();
   }
 }
 function renderSpace() {
@@ -992,6 +1239,20 @@ function renderSpace() {
   for (const p of G.planets) { ctx.beginPath(); ctx.arc(0, 0, dist(0, 0, p.x, p.y), 0, TAU); ctx.stroke(); }
   drawStation();
   for (const p of G.planets) drawPlanet(p);
+  /* guidance line to the current objective */
+  if (!titleIdle && G.mode === 'space') {
+    const dest = artifactCount() >= 5 ? { x: STATION.x, y: STATION.y, r: STATION.r, c: 'rgba(94,234,212,0.30)' }
+      : (G.target ? { x: G.target.x, y: G.target.y, r: G.target.r, c: 'rgba(251,191,36,0.26)' } : null);
+    if (dest) {
+      const d = dist(G.ship.x, G.ship.y, dest.x, dest.y);
+      if (d > dest.r + 90) {
+        const ux = (dest.x - G.ship.x) / d, uy = (dest.y - G.ship.y) / d;
+        ctx.strokeStyle = dest.c; ctx.lineWidth = 1.8 / zoom; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -performance.now() / 40;
+        ctx.beginPath(); ctx.moveTo(G.ship.x + ux * 40, G.ship.y + uy * 40); ctx.lineTo(dest.x - ux * (dest.r + 46), dest.y - uy * (dest.r + 46)); ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+  }
+  drawComet(); drawMeteors();
   drawDerelict();
   for (const a of G.asteroids) drawAsteroid(a);
   for (const pk of G.pickups) if (!pk.taken) drawPickup(pk);
@@ -1001,6 +1262,16 @@ function renderSpace() {
     ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, TAU); ctx.fill();
   }
   ctx.globalAlpha = 1;
+  /* engine trail ribbon */
+  if (!titleIdle && G.trail.length > 1) {
+    ctx.lineCap = 'round';
+    for (let i = 1; i < G.trail.length; i++) {
+      const a = G.trail[i - 1], b = G.trail[i];
+      ctx.strokeStyle = 'rgba(103,232,249,' + (0.30 * clamp(b.life / 0.55, 0, 1)) + ')';
+      ctx.lineWidth = 3.2 * clamp(b.life / 0.55, 0, 1) + 0.6;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+  }
   if (!titleIdle) drawShip(G.ship.x, G.ship.y, G.ship.angle, G.ship.thrust, G.ship.boost);
   else drawShip(Math.cos(G.idleT * 0.12) * 320, Math.sin(G.idleT * 0.12) * 320, G.idleT * 0.12 + Math.PI / 2, true, false);
   /* floaters */
@@ -1058,6 +1329,14 @@ function drawPlanet(p) {
     ctx.strokeStyle = 'rgba(165,180,252,' + (0.25 + 0.12 * Math.sin(t * 2)) + ')'; ctx.lineWidth = 2; ctx.setLineDash([6, 9]);
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 260, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
   }
+  if (p.theme === 'ice') { /* aurora crown */
+    for (let i = 0; i < 3; i++) {
+      ctx.strokeStyle = i % 2 ? 'rgba(192,132,252,' + (0.20 + 0.10 * Math.sin(t * 1.3 + i)) + ')' : 'rgba(52,211,153,' + (0.24 + 0.10 * Math.sin(t * 1.1 + i)) + ')';
+      ctx.lineWidth = 7 - i * 1.6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1.14 + i * 0.10), Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+    }
+  }
+  drawMoons(p, t, false);
   /* ring back */
   if (p.ring) {
     ctx.strokeStyle = 'rgba(253,230,138,0.55)'; ctx.lineWidth = p.r * 0.16;
@@ -1070,18 +1349,14 @@ function drawPlanet(p) {
   /* surface detail (seeded, clipped) */
   ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.clip();
   const rng = mulberry32(p.seed);
-  ctx.globalAlpha = 0.30;
-  for (let i = 0; i < 26; i++) {
+  ctx.globalAlpha = 0.22;
+  for (let i = 0; i < 18; i++) {
     const a = rng() * TAU, rr = Math.sqrt(rng()) * p.r * 0.92, x = p.x + Math.cos(a) * rr, y = p.y + Math.sin(a) * rr, r = 4 + rng() * p.r * 0.17;
     ctx.fillStyle = rng() < 0.5 ? p.c3 : p.c1;
     ctx.beginPath(); ctx.ellipse(x, y, r, r * (0.5 + rng() * 0.5), rng() * TAU, 0, TAU); ctx.fill();
   }
-  ctx.globalAlpha = 0.5; ctx.strokeStyle = p.c1; ctx.lineWidth = 2;
-  for (let i = 0; i < 5; i++) {
-    const yy = p.y - p.r * 0.7 + i * p.r * 0.35 + Math.sin(t * 0.15 + i) * 3;
-    ctx.beginPath(); ctx.ellipse(p.x, yy, p.r * 0.95, p.r * 0.13, 0, 0.15, Math.PI - 0.15); ctx.stroke();
-  }
   ctx.globalAlpha = 1;
+  drawPlanetTheme(p, rng, t);
   /* terminator */
   const tg = ctx.createRadialGradient(p.x + p.r * 0.55, p.y + p.r * 0.4, p.r * 0.3, p.x + p.r * 0.35, p.y + p.r * 0.25, p.r * 1.25);
   tg.addColorStop(0, 'rgba(2,4,12,0.55)'); tg.addColorStop(0.7, 'rgba(2,4,12,0.18)'); tg.addColorStop(1, 'rgba(2,4,12,0)');
@@ -1095,6 +1370,27 @@ function drawPlanet(p) {
     ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.75, p.r * 0.42, -0.32, Math.PI * 0.02, Math.PI * 0.98); ctx.stroke();
     ctx.strokeStyle = 'rgba(217,119,6,0.5)'; ctx.lineWidth = p.r * 0.05;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.95, p.r * 0.47, -0.32, Math.PI * 0.05, Math.PI * 0.95); ctx.stroke();
+  }
+  drawMoons(p, t, true);
+  /* target reticle */
+  if (G.target === p && G.mode === 'space') {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(t * 0.55);
+    ctx.strokeStyle = 'rgba(251,191,36,0.85)'; ctx.lineWidth = 2.6;
+    const R = p.r + 32, L = 20;
+    for (let i = 0; i < 4; i++) {
+      ctx.save(); ctx.rotate(i * Math.PI / 2);
+      ctx.beginPath(); ctx.moveTo(R - L, -R); ctx.lineTo(R, -R); ctx.lineTo(R, -R + L); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  /* ancient-signal pulse rings */
+  if (G.signalPulse && G.signalPulse.planet === p) {
+    const ph = (t * 0.55) % 1;
+    ctx.strokeStyle = 'rgba(103,232,249,' + (0.75 * (1 - ph)) + ')'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 14 + ph * 90, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = 'rgba(103,232,249,0.5)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 14 + ((ph + 0.5) % 1) * 90, 0, TAU); ctx.stroke();
   }
   /* landing ring */
   if (dShip - p.r < 170 && G.mode === 'space') {
@@ -1120,6 +1416,121 @@ function drawPlanet(p) {
     else if (p.scanned && p.artifact) sub += ' · artifact detected!';
     else if (p.scanned) sub += ' · scanned';
     ctx.fillText(sub, p.x, p.y + p.r + 40);
+  }
+}
+function drawMoons(p, t, front) {
+  const n = PLANET_MOONS[p.name] || 0;
+  const tt = G.staged ? 4.2 : t; /* staged screenshots: moons posed in frame */
+  for (let i = 0; i < n; i++) {
+    const orbitR = p.r * (1.85 + i * 0.65);
+    const a = tt * (0.22 - i * 0.06) + p.seed * 0.01 + i * 2.4;
+    const isFront = Math.sin(a) > 0;
+    if (!front) { ctx.strokeStyle = 'rgba(148,163,184,0.12)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(p.x, p.y, orbitR, orbitR * 0.92, 0, 0, TAU); ctx.stroke(); }
+    if (isFront !== front) continue;
+    const mx = p.x + Math.cos(a) * orbitR, my = p.y + Math.sin(a) * orbitR * 0.92;
+    const mr = p.r * (0.13 - i * 0.03);
+    const mg = ctx.createRadialGradient(mx - mr * 0.4, my - mr * 0.4, 1, mx, my, mr * 1.15);
+    mg.addColorStop(0, '#f1f5f9'); mg.addColorStop(0.6, '#94a3b8'); mg.addColorStop(1, '#334155');
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(15,23,42,0.28)';
+    ctx.beginPath(); ctx.arc(mx + mr * 0.3, my + mr * 0.15, mr * 0.22, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx - mr * 0.35, my - mr * 0.2, mr * 0.15, 0, TAU); ctx.fill();
+  }
+}
+function drawPlanetTheme(p, rng, t) {
+  const blob = (n, color, alpha, rMax) => {
+    ctx.globalAlpha = alpha; ctx.fillStyle = color;
+    for (let i = 0; i < n; i++) {
+      const a = rng() * TAU, rr = Math.sqrt(rng()) * p.r * 0.9;
+      ctx.beginPath(); ctx.ellipse(p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr, 5 + rng() * rMax, 4 + rng() * rMax * 0.6, rng() * TAU, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+  if (p.theme === 'ocean') {
+    blob(6, '#34d399', 0.55, p.r * 0.22); blob(4, '#059669', 0.4, p.r * 0.14);
+    ctx.globalAlpha = 0.85; ctx.fillStyle = '#f0f9ff';
+    ctx.beginPath(); ctx.ellipse(p.x, p.y - p.r * 0.93, p.r * 0.42, p.r * 0.13, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + p.r * 0.94, p.r * 0.36, p.r * 0.11, 0, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
+    for (let i = 0; i < 6; i++) { const yy = p.y - p.r * 0.6 + i * p.r * 0.24 + Math.sin(t * 0.3 + i * 1.7) * 3; ctx.beginPath(); ctx.ellipse(p.x, yy, p.r * (0.5 + rng() * 0.4), p.r * 0.07, 0, 0.3, Math.PI - 0.3); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  } else if (p.theme === 'lava') {
+    blob(8, '#292524', 0.55, p.r * 0.2);
+    ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2.2; ctx.shadowColor = '#fb923c'; ctx.shadowBlur = 7;
+    for (let i = 0; i < 6; i++) {
+      let x = p.x + (rng() - 0.5) * p.r * 1.3, y = p.y + (rng() - 0.5) * p.r * 1.3;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      for (let k = 0; k < 5; k++) { x += (rng() - 0.5) * p.r * 0.4; y += (rng() - 0.5) * p.r * 0.4; ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    blob(16, '#fdba74', 0.8, 3);
+  } else if (p.theme === 'ice') {
+    blob(7, '#bae6fd', 0.4, p.r * 0.2);
+    ctx.strokeStyle = 'rgba(224,242,254,0.65)'; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 7; i++) {
+      let x = p.x + (rng() - 0.5) * p.r * 1.4, y = p.y + (rng() - 0.5) * p.r * 1.4;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      for (let k = 0; k < 4; k++) { x += (rng() - 0.5) * p.r * 0.45; y += (rng() - 0.5) * p.r * 0.45; ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+    blob(14, '#ffffff', 0.85, 2.4);
+  } else if (p.theme === 'desert') {
+    for (let i = 0; i < 7; i++) {
+      ctx.globalAlpha = 0.20; ctx.fillStyle = i % 2 ? p.c3 : p.c1;
+      const yy = p.y - p.r * 0.75 + i * p.r * 0.25;
+      ctx.beginPath(); ctx.ellipse(p.x, yy, p.r * 0.96, p.r * 0.085, 0, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1; blob(10, '#fff7ed', 0.35, p.r * 0.1);
+  } else if (p.theme === 'crystal') {
+    ctx.globalAlpha = 0.4; ctx.strokeStyle = '#e9d5ff'; ctx.lineWidth = 1.5;
+    for (let i = 0; i < 12; i++) {
+      const a = rng() * TAU, rr = Math.sqrt(rng()) * p.r * 0.85, x = p.x + Math.cos(a) * rr, y = p.y + Math.sin(a) * rr, r = 7 + rng() * p.r * 0.16;
+      ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.7, y + r * 0.5); ctx.lineTo(x - r * 0.7, y + r * 0.5); ctx.closePath(); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(245,208,254,0.9)'; ctx.lineWidth = 1.3;
+    for (let i = 0; i < 7; i++) {
+      const a = rng() * TAU, rr = Math.sqrt(rng()) * p.r * 0.85, x = p.x + Math.cos(a) * rr, y = p.y + Math.sin(a) * rr, L = 5 + rng() * 5;
+      ctx.beginPath(); ctx.moveTo(x - L, y); ctx.lineTo(x + L, y); ctx.moveTo(x, y - L); ctx.lineTo(x, y + L); ctx.stroke();
+    }
+  } else if (p.theme === 'rocky') {
+    for (let i = 0; i < 9; i++) {
+      const a = rng() * TAU, rr = Math.sqrt(rng()) * p.r * 0.85, x = p.x + Math.cos(a) * rr, y = p.y + Math.sin(a) * rr, r = 5 + rng() * p.r * 0.13;
+      ctx.fillStyle = 'rgba(41,37,36,0.5)'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(231,229,228,0.45)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, r, Math.PI * 1.05, Math.PI * 1.75); ctx.stroke();
+    }
+  } else if (p.theme === 'shadow') {
+    blob(7, '#0f172a', 0.55, p.r * 0.24);
+    ctx.strokeStyle = 'rgba(129,140,248,0.75)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.985, Math.PI * 1.1, Math.PI * 1.65); ctx.stroke();
+    ctx.fillStyle = 'rgba(2,6,23,0.4)';
+    ctx.beginPath(); ctx.arc(p.x + p.r * 0.55, p.y - p.r * 0.3, p.r * 0.42, 0, TAU); ctx.fill();
+  }
+}
+function drawComet() {
+  const c = G.comet; if (!c) return;
+  const sp = Math.hypot(c.vx, c.vy) || 1, ux = c.vx / sp, uy = c.vy / sp;
+  const tail = ctx.createLinearGradient(c.x, c.y, c.x - ux * 190, c.y - uy * 190);
+  tail.addColorStop(0, 'rgba(224,242,254,0.75)'); tail.addColorStop(0.4, 'rgba(103,232,249,0.30)'); tail.addColorStop(1, 'rgba(103,232,249,0)');
+  ctx.fillStyle = tail;
+  ctx.beginPath(); ctx.moveTo(c.x, c.y);
+  ctx.lineTo(c.x - ux * 190 - uy * 22, c.y - uy * 190 + ux * 22);
+  ctx.lineTo(c.x - ux * 190 + uy * 22, c.y - uy * 190 - ux * 22);
+  ctx.closePath(); ctx.fill();
+  const hg = ctx.createRadialGradient(c.x, c.y, 1, c.x, c.y, 20);
+  hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.35, 'rgba(165,243,252,0.85)'); hg.addColorStop(1, 'rgba(165,243,252,0)');
+  ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(c.x, c.y, 20, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(c.x, c.y, 4.5, 0, TAU); ctx.fill();
+}
+function drawMeteors() {
+  for (const m of G.meteors) {
+    const sp = Math.hypot(m.vx, m.vy) || 1, ux = m.vx / sp, uy = m.vy / sp;
+    const grad = ctx.createLinearGradient(m.x, m.y, m.x - ux * 70, m.y - uy * 70);
+    grad.addColorStop(0, 'rgba(255,247,237,0.95)'); grad.addColorStop(0.4, 'rgba(251,146,60,0.6)'); grad.addColorStop(1, 'rgba(249,115,22,0)');
+    ctx.strokeStyle = grad; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - ux * 70, m.y - uy * 70); ctx.stroke();
+    ctx.fillStyle = '#ffedd5'; ctx.beginPath(); ctx.arc(m.x, m.y, 3.6, 0, TAU); ctx.fill();
   }
 }
 function drawAsteroid(a) {
@@ -1261,6 +1672,7 @@ function renderSurface() {
   mg.addColorStop(0, '#e2e8f0'); mg.addColorStop(1, '#64748b');
   ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(moonX, moonY, 40, 0, TAU); ctx.fill();
   ctx.fillStyle = 'rgba(15,23,42,0.25)'; ctx.beginPath(); ctx.arc(moonX + 12, moonY + 6, 8, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(moonX - 8, moonY + 16, 5, 0, TAU); ctx.fill();
+  if (p.ring) { ctx.strokeStyle = 'rgba(253,230,138,0.7)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(moonX, moonY, 66, 16, -0.3, 0, TAU); ctx.stroke(); }
   /* ridges (parallax) */
   s.ridges.forEach((pts, layer) => {
     const par = layer === 0 ? 0.25 : 0.5, baseY = H * (layer === 0 ? 0.62 : 0.72);
@@ -1283,6 +1695,12 @@ function renderSurface() {
   ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.beginPath();
   for (let x = s.camX - 40; x <= s.camX + W + 40; x += 14) { const y = terrainY(x); if (x === s.camX - 40) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
   ctx.stroke();
+  if (p.theme === 'lava') {
+    ctx.strokeStyle = 'rgba(249,115,22,0.55)'; ctx.lineWidth = 2; ctx.shadowColor = '#fb923c'; ctx.shadowBlur = 6;
+    ctx.beginPath();
+    for (let x = s.camX - 40; x <= s.camX + W + 40; x += 46) { const y = terrainY(x) + 7 + Math.sin(x * 0.05) * 3; if (x === s.camX - 40) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    ctx.stroke(); ctx.shadowBlur = 0;
+  }
   /* rocks + craters */
   for (const r of s.rocks) {
     if (r.x < s.camX - 60 || r.x > s.camX + W + 60) continue;
@@ -1292,6 +1710,7 @@ function renderSurface() {
     ctx.fillStyle = th.hill; ctx.beginPath(); ctx.moveTo(-r.s, 0); ctx.lineTo(-r.s * 0.4, -r.s * 0.8); ctx.lineTo(r.s * 0.5, -r.s * 0.6); ctx.lineTo(r.s, 0); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
+  drawSurfaceProps(s, p, th, t);
   /* vents */
   for (const v of s.vents) {
     const y = terrainY(v.x + v.w / 2);
@@ -1315,6 +1734,14 @@ function renderSurface() {
     ctx.fillStyle = '#67e8f9'; ctx.beginPath(); ctx.moveTo(8 * c.s, -14 * c.s); ctx.lineTo(12 * c.s, -4); ctx.lineTo(6 * c.s, 0); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
+  if (!s.pod.taken) drawPod(s, t);
+  /* scanner beacon on the objective */
+  if (G.upgrades.scanner && ((p.artifact && !p.artifactTaken) || (!p.artifact && !s.cacheTaken))) {
+    const bx = p.artifact ? s.artifactX : s.cacheX, by = terrainY(bx);
+    const beam = ctx.createLinearGradient(0, by - 320, 0, by);
+    beam.addColorStop(0, 'rgba(103,232,249,0)'); beam.addColorStop(1, 'rgba(103,232,249,' + (0.28 + 0.12 * Math.sin(t * 3)) + ')');
+    ctx.fillStyle = beam; ctx.fillRect(bx - 9, by - 320, 18, 320);
+  }
   /* ruins / cache */
   if (p.artifact) drawRuins(s.artifactX, p, !p.artifactTaken);
   else drawCache(s.cacheX, p, !s.cacheTaken);
@@ -1327,11 +1754,93 @@ function renderSurface() {
   }
   ctx.globalAlpha = 1;
   ctx.restore();
+  /* scanner edge arrow when the objective is off-screen */
+  if (G.upgrades.scanner && ((p.artifact && !p.artifactTaken) || (!p.artifact && !s.cacheTaken))) {
+    const bx = (p.artifact ? s.artifactX : s.cacheX) - s.camX;
+    if (bx < 30 || bx > W - 30) {
+      const ax = clamp(bx, 44, W - 44), dir = bx < W / 2 ? -1 : 1;
+      ctx.save(); ctx.translate(ax, H * 0.52); ctx.scale(dir, 1);
+      ctx.fillStyle = '#67e8f9'; ctx.shadowColor = '#22d3ee'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-8, -10); ctx.lineTo(-3, 0); ctx.lineTo(-8, 10); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#a5f3fc'; ctx.font = '700 11px ui-monospace, Consolas, monospace'; ctx.textAlign = 'center';
+      ctx.fillText('RUINS ' + Math.round(Math.abs(s.roverX - (p.artifact ? s.artifactX : s.cacheX))) + ' m', ax, H * 0.52 + 26);
+    }
+  }
   /* surface vignette */
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.max(W, H) * 0.78);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,4,10,0.4)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   if (G.hull < 30) { ctx.fillStyle = 'rgba(220,38,38,' + (0.05 + 0.04 * Math.sin(performance.now() / 160)) + ')'; ctx.fillRect(0, 0, W, H); }
+}
+function drawPod(s, t) {
+  const x = s.pod.x, y = terrainY(x), def = UPGRADE_DEFS[s.pod.type];
+  const colors = { turbo: '#fbbf24', shield: '#5eead4', siphon: '#22d3ee', scanner: '#d8b4fe' };
+  const col = colors[s.pod.type];
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(15,23,42,0.4)'; ctx.beginPath(); ctx.ellipse(0, 3, 34, 7, 0, 0, TAU); ctx.fill();
+  const pulse = 0.5 + 0.5 * Math.sin(t * 2.6);
+  ctx.strokeStyle = col; ctx.globalAlpha = 0.35 + 0.3 * pulse; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(0, 0, 30 + pulse * 8, 8 + pulse * 3, 0, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+  const bg = ctx.createLinearGradient(0, -34, 0, 0);
+  bg.addColorStop(0, '#e2e8f0'); bg.addColorStop(1, '#475569');
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(-15, -34, 30, 34, 7); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, -19, 9, 0, TAU); ctx.fill();
+  ctx.save(); ctx.translate(0, -19); ctx.rotate(Math.PI / 4 + t * 0.8);
+  ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fillRect(-4.5, -4.5, 9, 9); ctx.restore();
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(0, -46); ctx.stroke();
+  ctx.fillStyle = Math.sin(t * 3) > 0 ? col : '#334155'; ctx.beginPath(); ctx.arc(0, -48, 3, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ecfeff'; ctx.font = '900 12px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(def.name.toUpperCase(), 0, -60);
+  ctx.font = '10.5px "Segoe UI", sans-serif'; ctx.fillStyle = 'rgba(203,213,225,0.9)';
+  ctx.fillText(def.desc, 0, -46);
+  ctx.restore();
+}
+function drawSurfaceProps(s, p, th, t) {
+  const rng = mulberry32(p.seed + 31);
+  for (let i = 0; i < 8; i++) {
+    const x = 240 + rng() * 2400;
+    if (x < s.camX - 80 || x > s.camX + W + 80) continue;
+    const y = terrainY(x), sc = 0.8 + rng() * 0.7;
+    ctx.save(); ctx.translate(x, y);
+    if (p.theme === 'ocean') { /* glow mushrooms */
+      ctx.strokeStyle = '#a7f3d0'; ctx.lineWidth = 3 * sc;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -16 * sc); ctx.stroke();
+      const gg = ctx.createRadialGradient(0, -20 * sc, 1, 0, -20 * sc, 16 * sc);
+      gg.addColorStop(0, 'rgba(110,231,183,0.8)'); gg.addColorStop(1, 'rgba(110,231,183,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -20 * sc, 16 * sc, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.ellipse(0, -19 * sc, 11 * sc, 6 * sc, 0, Math.PI, TAU); ctx.fill();
+    } else if (p.theme === 'lava') { /* lava pool */
+      ctx.fillStyle = 'rgba(249,115,22,' + (0.45 + 0.2 * Math.sin(t * 2 + i)) + ')';
+      ctx.beginPath(); ctx.ellipse(0, -2, 30 * sc, 6 * sc, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#fdba74'; ctx.beginPath(); ctx.ellipse(0, -2, 16 * sc, 3.4 * sc, 0, 0, TAU); ctx.fill();
+    } else if (p.theme === 'ice') { /* ice spikes */
+      ctx.fillStyle = 'rgba(224,242,254,0.85)'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(-10 * sc, 0); ctx.lineTo(-3 * sc, -30 * sc); ctx.lineTo(3 * sc, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(2 * sc, 0); ctx.lineTo(8 * sc, -20 * sc); ctx.lineTo(13 * sc, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (p.theme === 'desert') { /* dry shrub */
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.4 * sc;
+      for (let b = -1; b <= 1; b++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(b * 8 * sc, -12 * sc, b * 13 * sc, -20 * sc); ctx.stroke(); }
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(-13 * sc, -20 * sc, 2.4, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(13 * sc, -20 * sc, 2.4, 0, TAU); ctx.fill();
+    } else if (p.theme === 'crystal') { /* crystal cluster */
+      ctx.fillStyle = '#a855f7'; ctx.strokeStyle = '#e9d5ff'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0, -42 * sc); ctx.lineTo(7 * sc, 0); ctx.lineTo(-7 * sc, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#c084fc';
+      ctx.beginPath(); ctx.moveTo(11 * sc, -26 * sc); ctx.lineTo(16 * sc, 0); ctx.lineTo(6 * sc, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.globalAlpha = 0.25 + 0.15 * Math.sin(t * 2.4 + i); ctx.fillStyle = '#d8b4fe';
+      ctx.beginPath(); ctx.arc(0, -20 * sc, 20 * sc, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
+    } else if (p.theme === 'shadow') { /* floating shard */
+      ctx.save(); ctx.translate(0, -34 * sc + Math.sin(t * 1.4 + i * 2) * 5); ctx.rotate(t * 0.5 + i);
+      ctx.fillStyle = '#6366f1'; ctx.strokeStyle = '#a5b4fc'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(0, -13 * sc); ctx.lineTo(8 * sc, 0); ctx.lineTo(0, 13 * sc); ctx.lineTo(-8 * sc, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    } else { /* rocky boulder */
+      ctx.fillStyle = th.hill; ctx.strokeStyle = 'rgba(15,23,42,0.4)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(-16 * sc, 0); ctx.lineTo(-9 * sc, -15 * sc); ctx.lineTo(7 * sc, -19 * sc); ctx.lineTo(16 * sc, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
 }
 function drawRuins(x, p, hasArtifact) {
   const y = terrainY(x), t = performance.now() / 1000;
@@ -1459,9 +1968,14 @@ function updateHUD(force) {
   $('objective').innerHTML = got >= 5
     ? 'All artifacts recovered! <b>Dock at Meridian Station</b> to complete the survey.'
     : 'Recover the <b>5 lost artifacts</b> (' + got + '/5), then return to <b>Meridian Station</b>.';
+  updateMission(); updateCoach();
+  for (const k of Object.keys(UPGRADE_DEFS)) $('up-' + k).classList.toggle('on', !!G.upgrades[k]);
   let warn = '';
   if (G.mode === 'space') {
-    if (G.flareActive > 0) warn = '⚠ SOLAR FLARE — energy draining';
+    if (G.event && G.event.kind === 'ion') warn = '⚠ ION STORM — crosswinds pushing the ship';
+    else if (G.event && G.event.kind === 'meteors') warn = '⚠ METEOR SHOWER — keep moving!';
+    else if (G.comet) warn = '☄ COMET FLYBY — scan a planet (F) for +150';
+    else if (G.flareActive > 0) warn = '⚠ SOLAR FLARE — energy draining';
     else if (G.fuel <= 0.01) warn = '⚠ OUT OF FUEL — press T for tow (' + G.towsLeft + ' left)';
     else if (G.fuel < 22) warn = '⚠ Fuel low — refuel at Meridian or find canisters';
     else if (G.hull < 30) warn = '⚠ Hull critical — repair soon';
@@ -1551,6 +2065,7 @@ function renderPlanetPanel() {
 /* ---------------- screenshot staging (dev hooks) ---------------- */
 function stageGame(name) {
   startGame(); G.staged = true;
+  logList.innerHTML = '';
   clearTimeout(bannerTimer); $('banner').classList.remove('show');
   const byName = n => G.planets.find(p => p.name === n);
   const trail = (n) => {
@@ -1558,12 +2073,14 @@ function stageGame(name) {
   };
   if (name === 'map') {
     const v = byName('Verdania');
-    G.ship.x = v.x - 450; G.ship.y = v.y + 320; G.ship.vx = 95; G.ship.vy = -60; G.ship.angle = -0.58;
+    G.ship.x = -1948; G.ship.y = -819; G.ship.vx = 90; G.ship.vy = -18; G.ship.angle = -0.18;
     G.cam.x = -1748; G.cam.y = -762; G.cam.zoom = 1.05;
     G.fuel = 74; G.energy = 86; G.hull = 96; G.time = 412; G.score = 1450;
     v.discovered = true; v.scanned = true; v.artifactTaken = true; v.visited = true;
     const c = byName('Cindral'); c.discovered = true; c.scanned = true;
-    G.target = c; G.stats.discoveries = 2; G.stats.landings = 1;
+    G.target = c; G.stats.discoveries = 2; G.stats.landings = 1; G.stats.scans = 2;
+    G.tutorial.step = 2; G.upgrades.turbo = true;
+    G.comet = { x: -1800, y: -880, vx: -160, vy: 70, life: 99, scanned: false };
     addLog('Discovered Verdania — Ocean World. Emerald seas under twin moons.', 'discovery');
     addLog('ARTIFACT SECURED: the Star Seed (1/5).', 'artifact');
     addLog('Scan Cindral: ARTIFACT SIGNATURE — the Sun Relic is here!', 'artifact');
@@ -1574,8 +2091,10 @@ function stageGame(name) {
     c.discovered = true; c.scanned = true;
     const v = byName('Verdania'); v.discovered = true; v.scanned = true; v.artifactTaken = true; v.visited = true;
     G.fuel = 58; G.energy = 79; G.hull = 88; G.time = 689; G.score = 1620;
+    G.tutorial.step = 3; G.stats.discoveries = 2; G.stats.scans = 2; G.stats.landings = 1;
     G.mode = 'surface'; G.surface = buildSurface(c);
-    G.surface.roverX = 1680; G.surface.roverVX = 60; G.surface.camX = 1330;
+    G.surface.pod.x = 1840;
+    G.surface.roverX = 1900; G.surface.roverVX = 0; G.surface.camX = 1400;
     addLog('Landed on Cindral (Lava World). Drive with A/D — E to take off.', 'good');
     addLog('Fuel crystal harvested (+18 fuel).', 'good');
     addLog('Scan Cindral: ARTIFACT SIGNATURE — the Sun Relic is here!', 'artifact');
@@ -1584,9 +2103,11 @@ function stageGame(name) {
     const n = byName('Nyxara');
     ['Verdania', 'Cindral'].forEach(nm => { const q = byName(nm); q.discovered = true; q.scanned = true; q.artifactTaken = true; q.visited = true; });
     n.discovered = true; n.scanned = true;
+    G.upgrades.scanner = true; G.upgrades.turbo = true;
+    G.tutorial.done = true; G.stats.discoveries = 5; G.stats.scans = 5; G.stats.landings = 3;
     G.fuel = 63; G.energy = 91; G.hull = 93; G.time = 1184; G.score = 3150;
     G.mode = 'surface'; G.surface = buildSurface(n);
-    G.surface.roverX = G.surface.artifactX - 32; G.surface.roverVX = 0; G.surface.camX = 1400;
+    G.surface.roverX = G.surface.artifactX - 90; G.surface.roverVX = 0; G.surface.camX = 1750;
     addLog('Landed on Nyxara (Crystal World).', 'good');
     collectArtifact(n);
     burst(G.surface.artifactX, terrainY(G.surface.artifactX) - 60, 44, '#fcd34d', 170, 2.2, 3.5);
@@ -1600,14 +2121,16 @@ function stageGame(name) {
     a.discovered = true; a.scanned = true;
     const f = byName('Ferrum'); f.discovered = true; f.scanned = true;
     const ny = byName('Nyxara'); ny.discovered = true;
-    G.target = a; G.stats.discoveries = 6; G.stats.landings = 3;
+    G.target = a; G.stats.discoveries = 6; G.stats.landings = 3; G.stats.scans = 6;
+    G.upgrades.turbo = true; G.upgrades.siphon = true; G.tutorial.done = true;
+    G.signalPulse = { planet: a, t: 99 };
     addLog('Boarded the derelict SS Meridian Dawn. Salvaged fuel and a captain’s log.', 'artifact');
-    addLog('Discovered Glaciem — Ice World. A frozen ocean that ticks.', 'discovery');
     addLog('ARTIFACT SECURED: the Chrono Shard (3/5).', 'artifact');
     addLog('Scan Ferrum: dense fuel-crystal deposits on the surface.', 'discovery');
-    addLog('Fuel low (47%). Station and canisters refuel you.', 'warn');
     addLog('Scan Aurelia: ARTIFACT SIGNATURE — the Void Compass is here!', 'artifact');
     addLog('Discovered Nyxara — Crystal World. Singing crystals in violet dusk.', 'discovery');
+    addLog('Ancient signal triangulated: the Void Compass rests on Aurelia!', 'artifact');
+    addLog('ROVER UPGRADE: Crystal Siphon installed — fuel crystals give +30 fuel.', 'artifact');
     addLog('Target set: Aurelia. Follow the gold arrow.');
     $('planet-panel').classList.add('open');
     G.stagedThrust = true; trail(24);
@@ -1628,7 +2151,8 @@ renderPlanetPanel(); updateHUD(true);
 const params = new URLSearchParams(location.search);
 const stageParam = params.get('stage');
 if (stageParam) stageGame(stageParam);
-window.__VOIDWARD__ = { ready: true, stage: stageGame, state: G, start: startGame };
+window.__VOIDWARD__ = { ready: true, stage: stageGame, state: G, start: startGame,
+  api: { interact, scan: scanNearest, triggerEvent, artifactCount, collectUpgrade } };
 let lastT = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);

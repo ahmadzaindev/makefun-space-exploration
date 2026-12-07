@@ -1,6 +1,10 @@
 // VOIDWARD — Deep Space Artifact Survey (entry by Ahmad Zain, @ahmadzaindev).
 // This program is the hand-in step for the game in ./game: a fully offline
 // canvas space-exploration game (fly, scan, land, recover artifacts, dock).
+// v1.1 adds a guided first survey (mission checklist + tutorial coach),
+// a living Reach (moons, themed worlds, comets, shooting stars), random
+// events (ion storms, signals, supply drops, meteors) and permanent rover
+// upgrades collected from a pod on every world.
 // Running it copies game/ and screenshots/ into the output directory and
 // writes dossier.json there with the vendored make.fun helper, so the judge
 // reads exactly the files this repository ships.

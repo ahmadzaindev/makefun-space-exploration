@@ -12,10 +12,10 @@ import { homedir } from "node:os";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const gameUrl = "file://" + join(root, "game", "index.html");
 const shots = [
-  ["map", "01-star-map.png"],
-  ["surface", "02-planet-landing.png"],
-  ["log", "03-hud-discovery-log.png"],
-  ["artifact", "04-artifact-secured.png"],
+  ["map", "01-star-map.jpg"],
+  ["surface", "02-planet-landing.jpg"],
+  ["log", "03-hud-discovery-log.jpg"],
+  ["artifact", "04-artifact-secured.jpg"],
 ];
 
 async function loadChromium() {
@@ -44,9 +44,9 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 for (const [stage, file] of shots) {
   await page.goto(gameUrl + "?stage=" + stage, { waitUntil: "load" });
   await page.waitForFunction(() => window.__VOIDWARD__ && window.__VOIDWARD__.ready);
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1300);
   const out = join(root, "screenshots", file);
-  await page.screenshot({ path: out });
+  await page.screenshot({ path: out, type: "jpeg", quality: 84 });
   console.log("captured", file, "(stage=" + stage + ")");
 }
 await browser.close();
